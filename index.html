@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAN Group Chat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Local Network Chat</p>
+        <h1>LAN Group Chat</h1>
+      </div>
+      <div id="connection-pill" class="pill disconnected">Disconnected</div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <div class="panel">
+          <h2>Active Users</h2>
+          <div id="active-count" class="muted">0 online</div>
+          <ul id="user-list" class="user-list"></ul>
+        </div>
+
+        <div class="panel small-panel">
+          <h2>Your Profile</h2>
+          <div class="profile-card">
+            <div class="avatar" id="user-avatar">?</div>
+            <div>
+              <div id="your-name" class="profile-name">Not logged in</div>
+              <div class="muted">Join with your name</div>
+            </div>
+          </div>
+          <button id="change-name-btn" class="secondary-btn" type="button">Change Name</button>
+        </div>
+      </aside>
+
+      <section class="chat-panel panel">
+        <div class="chat-header">
+          <div>
+            <h2>Group Chat</h2>
+            <p class="muted">Fast LAN messages, live presence, and full-screen conversation space.</p>
+          </div>
+          <div id="room-status" class="room-status">Waiting for login</div>
+        </div>
+
+        <div id="chat-box" class="chat-box" aria-live="polite"></div>
+
+        <form id="message-form" class="composer" autocomplete="off">
+          <input id="message" type="text" placeholder="Type a message..." maxlength="500" disabled />
+          <button id="send-btn" type="submit" disabled>Send</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div id="login-modal" class="modal-backdrop">
+    <div class="modal">
+      <p class="eyebrow">Join the chat</p>
+      <h2>Enter your name</h2>
+      <p class="muted">Every user logs in with a unique name. Active users will appear live on the left.</p>
+      <form id="login-form" class="login-form" autocomplete="off">
+        <input id="username" type="text" placeholder="Your name" maxlength="24" autofocus />
+        <button type="submit">Join Chat</button>
+      </form>
+      <div id="login-error" class="error-text"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
